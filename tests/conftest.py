@@ -30,3 +30,11 @@ def pytest_sessionfinish(session, exitstatus):
         "Test session completed | Exit status: %s",
         exitstatus,
     )
+
+@pytest.fixture(autouse=True)
+def isolate_database(monkeypatch, tmp_path):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setenv(
+        "DATABASE_PATH",
+        str(tmp_path / "test_quotes.db")
+    )

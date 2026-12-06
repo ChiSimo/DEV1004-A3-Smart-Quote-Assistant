@@ -1,6 +1,7 @@
 """Web application for the Smart Quote Request Assistant."""
 
 import os
+from database import save_quote
 from flask import Flask, render_template, request
 from quote_service import (
     calculate_estimate,
@@ -55,7 +56,7 @@ def index():
             complexity, inspection = classify_job(
                 condition, finish, damage, photos
             )
-
+            save_quote(minimum, maximum, complexity, inspection)
             result = {
                 "name": name,
                 "minimum": f"${minimum:,.2f}",
