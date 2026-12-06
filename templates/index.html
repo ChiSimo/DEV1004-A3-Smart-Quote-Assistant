@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Quote Request Assistant</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px #00000010;
+        }
+
+        h1 {
+            color: #164e63;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-top: 30px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            background: #164e63;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        button:hover {
+            background: #0e7490;
+        }
+
+        .result {
+            background: #ecfdf5;
+            border: 1px solid #86efac;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .notice {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Smart Quote Request Assistant</h1>
+
+    <p>
+        Complete the form to receive an approximate
+        price range and job complexity assessment.
+    </p>
+
+    <p class="notice">
+        Educational prototype. Please use fictional
+        customer information only.
+    </p>
+
+    {% if error %}
+        <div class="error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+
+        <h2>Customer Information</h2>
+
+        <div class="grid">
+
+            <div>
+                <label for="name">Customer name</label>
+                <input id="name" name="name" required>
+            </div>
+
+            <div>
+                <label for="email">Email address</label>
+                <input id="email" type="email"
+                       name="email" required>
+            </div>
+
+            <div>
+                <label for="phone">Phone number</label>
+                <input id="phone" type="tel"
+                       name="phone" required>
+            </div>
+
+            <div>
+                <label for="location">Job location</label>
+                <input id="location" name="location" required>
+            </div>
+
+        </div>
+
+        <h2>Job Information</h2>
+
+        <div class="grid">
+
+            <div>
+                <label for="service">Service type</label>
+                <input id="service" name="service"
+                       placeholder="e.g. Polishing" required>
+            </div>
+
+            <div>
+                <label for="surface">Surface type</label>
+                <input id="surface" name="surface"
+                       placeholder="e.g. Marble" required>
+            </div>
+
+            <div>
+                <label for="condition">Current condition</label>
+                <input id="condition" name="condition"
+                       placeholder="e.g. Scratched" required>
+            </div>
+
+            <div>
+                <label for="finish">Requested finish</label>
+                <input id="finish" name="finish"
+                       placeholder="e.g. Honed" required>
+            </div>
+
+            <div>
+                <label for="damage">Damage present?</label>
+                <select id="damage" name="damage">
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="photos">Photos available?</label>
+                <select id="photos" name="photos">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="area">Area (m²)</label>
+                <input id="area" type="number"
+                       name="area" min="0.01"
+                       step="0.01" required>
+            </div>
+
+        </div>
+
+        <button type="submit">Calculate Estimate</button>
+
+    </form>
+
+    {% if result %}
+
+        <div class="result">
+
+            <h2>Quote Request Summary</h2>
+
+            <p><strong>Customer:</strong> {{ result.name }}</p>
+
+            <p><strong>Estimated price range:</strong>
+                {{ result.minimum }} – {{ result.maximum }}
+            </p>
+
+            <p><strong>Job complexity:</strong>
+                {{ result.complexity }}
+            </p>
+
+            <p><strong>Site inspection recommended:</strong>
+                {{ result.inspection }}
+            </p>
+
+            <p class="notice">
+                This estimate is based on the information
+                provided and does not represent a formal quotation.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+    <footer>
+        Smart Quote Request Assistant |
+        DEV1004 Assessment 3 |
+        Simona Chiapperino
+    </footer>
+
+</div>
+
+</body>
+</html>

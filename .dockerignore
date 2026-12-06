@@ -1,0 +1,31 @@
+# Version control
+.git
+.github
+.gitignore
+
+# Local application data
+quote_requests.txt
+*.db
+*.sqlite3
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Documentation and test reports
+docs/
+reports/
+htmlcov/
+.coverage
+
+# macOS system files
+.DS_Store
