@@ -68,3 +68,15 @@ jobs:
           path: .github/workflows/
           include-hidden-files: true
           retention-days: 30
+
+      - name: Trigger Render cloud deployment
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          curl --fail --silent --show-error --max-time 60 \
+            --get \
+            --data-urlencode "imgURL=${REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}" \
+            "$RENDER_DEPLOY_HOOK_URL" \
+            --output /dev/null
+          echo "Render deployment successfully requested."
